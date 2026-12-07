@@ -1,4 +1,5 @@
-import { test } from '../_fixtures/fixtures';
+import { test } from '../../_fixtures/fixtures';
+import { NO_CONTENT } from '../../../src/constants/responceCodes';
 
 test.use({ usersNumber: 2 });
 

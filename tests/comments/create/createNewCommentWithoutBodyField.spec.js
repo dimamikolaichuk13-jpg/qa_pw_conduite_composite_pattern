@@ -1,4 +1,4 @@
-import { test } from '../_fixtures/fixtures';
+import { test } from '../../_fixtures/fixtures';
 
 test.use({ usersNumber: 2 });
 
@@ -15,8 +15,11 @@ test.beforeEach(async ({ registeredUsers, api, articleWithOneTag }) => {
   slug = await api.articles.parseSlugFromResponse(response);
 });
 
-test(`Create new comment without auth token`, async ({ api }) => {
-  const response = await api.createComment(slug, { body: 'My comment' });
+test(`Create new comment without body field`, async ({
+  api,
+  registeredUsers,
+}) => {
+  const response = await api.createComment(slug, {}, registeredUsers[1].token);
 
-  await api.assertUnauthorizedResponseCode(response);
+  await api.assertUnprocessableEntityResponseCode(response);
 });

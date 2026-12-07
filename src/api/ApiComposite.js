@@ -2,6 +2,7 @@ import { UsersApi } from './resources/UsersApi';
 import { ProfilesApi } from './resources/ProfilesApi';
 import { ArticlesApi } from './resources/ArticlesApi';
 import { CommentsApi } from './resources/CommentsApi';
+import { UNAUTHORIZED, UNPROCESSABLE_ENTITY } from '../constants/responceCodes';
 
 export class ApiComposite {
   constructor(client) {
@@ -54,5 +55,17 @@ export class ApiComposite {
 
   async deleteComment(slug, commentId, token = null) {
     return await this.comments.deleteComment(slug, commentId, token);
+  }
+
+  async assertResponseCode(response, code) {
+    await this.users.assertResponseCode(response, code);
+  }
+
+  async assertUnauthorizedResponseCode(response) {
+    await this.users.assertResponseCode(response, UNAUTHORIZED);
+  }
+
+  async assertUnprocessableEntityResponseCode(response) {
+    await this.users.assertResponseCode(response, UNPROCESSABLE_ENTITY);
   }
 }

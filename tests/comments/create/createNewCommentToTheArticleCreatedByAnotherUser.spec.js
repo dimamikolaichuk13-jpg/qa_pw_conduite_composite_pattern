@@ -1,4 +1,4 @@
-import { test } from '../_fixtures/fixtures';
+import { test } from '../../_fixtures/fixtures';
 
 test.use({ usersNumber: 2 });
 

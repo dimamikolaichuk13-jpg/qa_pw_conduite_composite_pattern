@@ -15,15 +15,8 @@ test.beforeEach(async ({ registeredUsers, api, articleWithOneTag }) => {
   slug = await api.articles.parseSlugFromResponse(response);
 });
 
-test(`Create new comment without auth token`, async ({
-  api,
-  registeredUsers,
-}) => {
-  const response = await api.createComment(
-    slug,
-    { body: 'My comment' },
-    registeredUsers[''].token,
-  );
+test(`Create new comment without auth token`, async ({ api }) => {
+  const response = await api.createComment(slug, { body: 'My comment' });
 
   await api.assertUnauthorizedResponseCode(response);
 });
